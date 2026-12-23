@@ -1,7 +1,21 @@
 import flet as ft
 
+def open_page(e, module_name):
+    """
+    این تابع وظیفه اجرای صفحات دیگر برنامه را دارد.
+
+    e:
+        رویدادی است که هنگام کلیک روی دکمه ایجاد می‌شود.
+
+    module_name:
+        نام فایل موردنظر در پوشه help است.
+    """
+
+    # دریافت صفحه فعلی برنامه
+    page = e.page
+
 def main_web(e):
-    import resmshekl
+    open_page(e, "help.resmshekl")
 
 def main(satiyar: ft.Page):
     btnsign = ft.Button()
