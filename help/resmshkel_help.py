@@ -1,13 +1,35 @@
-import tkinter as tk
-from tkinter import messagebox
+import flet as ft
 
-def main_web():
-    import help.resmshekl
+def main_web(e):
+    import resmshekl
+
+def main(satiyar: ft.Page):
+    btnsign = ft.Button()
+    satiyar.title ="برنامه رسم شکل"
+    satiyar.padding = 20
+    satiyar.spacing = 15
     
-windowresmshkelhelp=tk.Tk()
-btnRectangale=tk.Button(windowresmshkelhelp, text='اجرا ', command=main_web)
-btnRectangale.grid(row=1, column=0, pady=5, padx=5)
+    btnsign= ft.Button(
+            content="برای اجرا برنامه  کلیک کنید",
+            on_click=main_web,
+            
+            width=220
+        )
+    
+    lbl = ft.Text(
+            "این برنامه برای ساخت شکل‌های متنوع با رنگ مختلف می‌باشد"
+        )
 
-tk.Label(windowresmshkelhelp, text=" این برنامه برای ساخت شکل های متنوع با رنگ مختلف  می باشد").grid(row=1, column=2, padx=10, pady=10)
+    satiyar.add(
+            ft.Column(
+                controls=[
+                    ft.Row(
+                        controls=[btnsign],
+                        alignment=ft.MainAxisAlignment.CENTER
+                    ),
+                    lbl
+                ]
+            )
+        )
 
-windowresmshkelhelp.mainloop()
+ft.run(main)
