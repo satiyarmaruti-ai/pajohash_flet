@@ -5,7 +5,7 @@ def math3d():
  import help.math
        
 def resl_shekl():
-    import help.opt_menu
+    import help.resmshkel_help
     
 def number():
     from help import numberrandomhelp

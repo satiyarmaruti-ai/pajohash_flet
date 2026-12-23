@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import messagebox
 
 def main_web():
-    import help.opt_menu
+    import help.resmshekl
     
 windowresmshkelhelp=tk.Tk()
 btnRectangale=tk.Button(windowresmshkelhelp, text='اجرا ', command=main_web)
