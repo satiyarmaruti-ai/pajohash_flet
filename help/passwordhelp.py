@@ -1,15 +1,35 @@
-import tkinter as tk
-from tkinter import messagebox
+import flet as ft
 
-def main_web():
-    import help.password
+def main_web(e):
+    import password
+
+def main(password: ft.Page):
+    btnsign = ft.Button()
+    password.title =" برنامه ساخت رمز"
+    password.padding = 20
+    password.spacing = 15
     
+    btnsign= ft.Button(
+            content="برای اجرا برنامه  کلیک کنید",
+            on_click=main_web,
+            width=220
+        )
     
-windowpasswordhelp=tk.Tk()
-btnRectangale=tk.Button(windowpasswordhelp, text='اجرا ', command=main_web)
-btnRectangale.grid(row=1, column=0, pady=5, padx=5)
+    lbl = ft.Text(
+            "این برنامه برای ساخت رمز با  استفاده از حروف و عدد  میباشد"
+        )
 
-tk.Label(windowpasswordhelp, text=" این برنامه برای تولید پسورد با عدد میباشد با طول دلخواه ").grid(row=1, column=2, padx=10, pady=10)
+    password.add(
+            ft.Column(
+                controls=[
+                    ft.Row(
+                        controls=[btnsign],
+                        alignment=ft.MainAxisAlignment.CENTER
+                    ),
+                    lbl
+                ]
+            )
+        )
 
-windowpasswordhelp.mainloop()
-pass
+if __name__ == "__main__":
+    ft.run(main)

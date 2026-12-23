@@ -97,4 +97,5 @@ def main(page: ft.Page):
                     alignment=ft.MainAxisAlignment.CENTER)],
             horizontal_alignment=ft.CrossAxisAlignment.CENTER,spacing=15))
 
-ft.run(main)
+if __name__ == "__main__":
+    ft.run(main)

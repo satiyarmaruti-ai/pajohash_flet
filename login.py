@@ -6,8 +6,8 @@ import importlib
 import traceback
 
 # اطلاعات ورود
-USERNAME = os.getenv("APP_USERNAME", "s")
-PASSWORD = os.getenv("APP_PASSWORD", "1")
+USERNAME = os.getenv("APP_USERNAME", "ss")
+PASSWORD = os.getenv("APP_PASSWORD", "11")
 
 
 def main(page: ft.Page):
@@ -103,35 +103,24 @@ def main(page: ft.Page):
 
         page.update()
 
-    # اجرای فایل اصلی
     def open_main():
+     try:
+        import main
 
-        try:
-            importlib.import_module("main")
+        # پاک کردن صفحه ورود
+        page.controls.clear()
 
-            show_message(
-                "ورود موفقیت‌آمیز بود!",
-                False
-            )
+        # اجرای صفحه اصلی در همان پنجره
+        main.main(page)
 
-        except ModuleNotFoundError as error:
+        page.update()
 
-            if error.name == "main":
-                show_message(
-                    "فایل main.py پیدا نشد."
-                )
-            else:
-                show_message(
-                    f"وابستگی برنامه پیدا نشد: {error.name}"
-                )
+     except Exception as error:
+        show_message(
+            f"خطا در اجرای برنامه: {error}"
+        )
 
-        except Exception as error:
-
-            show_message(
-                f"خطا در اجرای برنامه: {error}"
-            )
-
-            traceback.print_exc()
+        traceback.print_exc()
 
     # عملیات ورود
     def login():

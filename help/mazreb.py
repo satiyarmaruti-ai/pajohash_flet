@@ -1,19 +1,47 @@
-import tkinter as tk
-from tkinter import messagebox
+import flet as ft
 
-def main_web():
+def main_web(e):
     import help.mazrab2number
     
-def main_web1():
+def main_web1(e):
     import help.mazrab3number
     
-windowmazrab=tk.Tk()
-btnmaz2=tk.Button(windowmazrab, text='دو رقمی ', command=main_web)
-btnmaz2.grid(row=1, column=0, pady=5, padx=5)
 
-btnmaz3=tk.Button(windowmazrab, text='سه رقمی  ', command=main_web1)
-btnmaz3.grid(row=1, column=1, pady=5, padx=5)
 
-tk.Label(windowmazrab, text="  این برنامه برای بدست اوردن مضرب میباشد ").grid(row=1, column=2, padx=10, pady=10)
+def main(number: ft.Page):
+    btnsign2 = ft.Button()
+    btnsign3 = ft.Button()
+    number.title ="برنامه عدد تصادفی"
+    number.padding = 20
+    number.spacing = 15
+    
+    btnsign2= ft.Button(
+            content="مضرب دو رقمی ",
+            on_click=main_web,
+            width=220
+        )
+    
+    btnsign3= ft.Button(
+                content="مضرب  سه رقمی ",
+                on_click=main_web1,
+                width=220
+            )
+        
+    lbl = ft.Text(
+            "این برنامه برای بدست اوردن مضرب میباشد"
+        )
 
-windowmazrab.mainloop()
+    number.add(
+            ft.Column(
+                controls=[
+                    ft.Row(
+                        controls=[btnsign2 , btnsign3],
+                        alignment=ft.MainAxisAlignment.CENTER
+                    ),
+                    lbl
+                ]
+            )
+        )
+
+if __name__ == "__main__":
+    ft.run(main)
