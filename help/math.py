@@ -1,13 +1,49 @@
-import tkinter as tk
-from tkinter import messagebox
+# " این برنامه برای بدست اوردن محیط و مساحت شکل های دایره , مربع و مستطیل میباشد"
+import flet as ft
 
-def main_web():
-    import help.mathshap
+def circl(e):
+    import Circl
+def square(e):
+    import square
+def rectangel(e):
+    import shapRectangle    
+def main(number: ft.Page):
+    btnsign = ft.Button()
+    number.title ="برنامه بدست اوردن محیط و مساحت شکل ها مختلف"
+    number.padding = 20
+    number.spacing = 15
     
-winsowmath=tk.Tk()
-btnRectangale=tk.Button(winsowmath, text='اجرا ', command=main_web)
-btnRectangale.grid(row=1, column=0, pady=5, padx=5)
+    btncircl= ft.Button(
+            content="دایره",
+            on_click=circl,
+            width=220
+        )
+    
+    btnsquare= ft.Button(
+                content="مربع",
+                on_click=square,
+                width=220
+            )
+    btnrectangel= ft.Button(
+                    content="مستطیل",
+                    on_click=rectangel,
+                    width=220
+                )
+    lbl = ft.Text(
+            " این برنامه برای بدست اوردن محیط و مساحت شکل های دایره , مربع و مستطیل میباشد"
+        )
 
-tk.Label(winsowmath, text=" این برنامه برای بدست اوردن محیط و مساحت شکل های دایره , مربع و مستطیل میباشد").grid(row=1, column=2, padx=10, pady=10)
+    number.add(
+            ft.Column(
+                controls=[
+                    ft.Row(
+                        controls=[btncircl,btnrectangel,btnsquare],
+                        alignment=ft.MainAxisAlignment.CENTER
+                    ),
+                    lbl
+                ]
+            )
+        )
 
-winsowmath.mainloop()
+if __name__ == "__main__":
+    ft.run(main)

@@ -1,13 +1,35 @@
-import tkinter as tk
-from tkinter import messagebox
+import flet as ft
 
-def main_web():
+def main_web(e):
     import beton
+
+def main(number: ft.Page):
+    btnsign = ft.Button()
+    number.title ="برنامه بدست اوردن مصالح ساختمان"
+    number.padding = 20
+    number.spacing = 15
     
-winsowhelpbeton=tk.Tk()
-btnRectangale=tk.Button(winsowhelpbeton, text='اجرا ', command=main_web)
-btnRectangale.grid(row=1, column=0, pady=5, padx=5)
+    btnsign= ft.Button(
+            content="برای اجرا برنامه  کلیک کنید",
+            on_click=main_web,
+            width=220
+        )
+    
+    lbl = ft.Text(
+            "این برنامه برای بدست اوردن تقریبی مصالح ساختمان میباشد"
+        )
 
-tk.Label(winsowhelpbeton, text="این برنامه برای بدست اوردن تقریبی مصالح ساختمانی میباشد").grid(row=1, column=2, padx=10, pady=10)
+    number.add(
+            ft.Column(
+                controls=[
+                    ft.Row(
+                        controls=[btnsign],
+                        alignment=ft.MainAxisAlignment.CENTER
+                    ),
+                    lbl
+                ]
+            )
+        )
 
-winsowhelpbeton.mainloop()
+if __name__ == "__main__":
+    ft.run(main)
